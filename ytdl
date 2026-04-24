@@ -1,0 +1,15 @@
+#!/bin/bash
+# YouTube视频下载工具 - 统一入口点
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# 优先使用Python版本，如果不可用则使用bash版本
+if [[ -f "$SCRIPT_DIR/yt_downloader.py" ]]; then
+    python3 "$SCRIPT_DIR/yt_downloader.py" "$@"
+elif [[ -f "$SCRIPT_DIR/yt_downloader.sh" ]]; then
+    "$SCRIPT_DIR/yt_downloader.sh" "$@"
+else
+    echo "错误: 未找到下载器脚本"
+    echo "请确保 yt_downloader.py 或 yt_downloader.sh 存在"
+    exit 1
+fi
